@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamFinder - Cari Partner Tim</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="firebase/config.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-users"></i>
+                TeamFinder
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cari"><i class="fas fa-search"></i> Cari Partner</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#buat"><i class="fas fa-plus-circle"></i> Buat Pencarian</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Hero Section -->
+        <div class="hero-section text-center">
+            <h1 class="display-4 fw-bold">Temukan Partner Tim Ideal Anda</h1>
+            <p class="lead">Cari partner berdasarkan daerah, skills, atau minat untuk kegiatan pengabdian masyarakat, lomba, dan project lainnya</p>
+            <a href="#cari" class="btn btn-light btn-lg px-4 py-2 mt-3">
+                <i class="fas fa-search me-2"></i>Mulai Mencari
+            </a>
+        </div>
+
+        <!-- Features Section -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h4>Cari Sesuai Daerah</h4>
+                    <p>Temukan partner yang berada di daerah terdekat denganmu untuk memudahkan koordinasi</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4>Sesuai Skills</h4>
+                    <p>Cari partner dengan skills yang sesuai dengan kebutuhan tim dan project kamu</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Sesuai Minat</h4>
+                    <p>Temukan orang-orang dengan minat yang sama untuk berkolaborasi dalam project</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Search Section -->
+            <div class="col-md-8" id="cari">
+                <h2 class="mb-4"><i class="fas fa-search me-2"></i>Cari Partner</h2>
+                <div class="card search-card">
+                    <div class="card-body">
+                        <form id="searchForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Daerah</label>
+                                    <input type="text" class="form-control" id="searchRegion" placeholder="Contoh: Jakarta Selatan">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Skills</label>
+                                    <input type="text" class="form-control" id="searchSkills" placeholder="Contoh: Desain, Programming">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Minat/Kegiatan</label>
+                                <select class="form-select" id="searchInterests">
+                                    <option value="">Pilih Minat/Kegiatan</option>
+                                    <option value="Pengabdian Masyarakat">Pengabdian Masyarakat</option>
+                                    <option value="Lomba IT">Lomba IT</option>
+                                    <option value="Lomba Bisnis">Lomba Bisnis</option>
+                                    <option value="Project Startup">Project Startup</option>
+                                    <option value="Research">Research</option>
+                                    <option value="Volunteering">Volunteering</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                <i class="fas fa-search me-2"></i>Cari Partner
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <h3 class="my-4">Hasil Pencarian</h3>
+                <div id="searchResults" class="row">
+                    <div class="col-12">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>Silakan masukkan kriteria pencarian dan klik "Cari Partner"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Form Section -->
+            <div class="col-md-4" id="buat">
+                <div class="card sticky-top">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Buat Pencarian Partner Baru</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="createForm">
+                            <div class="mb-3">
+                                <label class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Daerah</label>
+                                <input type="text" class="form-control" id="region" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Skills (pisahkan dengan koma)</label>
+                                <input type="text" class="form-control" id="skills" required placeholder="Contoh: Web Design, Programming, UI/UX">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Minat/Kegiatan</label>
+                                <select class="form-select" id="interests" required>
+                                    <option value="">Pilih Minat/Kegiatan</option>
+                                    <option value="Pengabdian Masyarakat">Pengabdian Masyarakat</option>
+                                    <option value="Lomba IT">Lomba IT</option>
+                                    <option value="Lomba Bisnis">Lomba Bisnis</option>
+                                    <option value="Project Startup">Project Startup</option>
+                                    <option value="Research">Research</option>
+                                    <option value="Volunteering">Volunteering</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Keterangan Tambahan</label>
+                                <textarea class="form-control" id="description" rows="3" placeholder="Jelaskan lebih detail tentang project yang sedang kamu kerjakan..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100 py-2">
+                                <i class="fas fa-plus me-2"></i>Buat Pencarian
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center">
+        <p class="mb-0">TeamFinder &copy; 2023 - Website Pencarian Partner Tim</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fas fa-check-circle text-success me-2" id="toastIcon"></i>
+                <strong class="me-auto">TeamFinder</strong>
+                <small>Now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Operation completed successfully!
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
